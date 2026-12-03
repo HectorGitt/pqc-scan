@@ -343,6 +343,21 @@ class PQCRequestHandler(BaseHTTPRequestHandler):
         client_ip = self._client_ip()
         ua = self._user_agent()
 
+        if path in {"/favicon.svg", "/favicon.ico"}:
+            favicon_svg = (
+                b'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
+                b'<rect width="64" height="64" rx="16" fill="#09090b"/>'
+                b'<rect x="3" y="3" width="58" height="58" rx="13" fill="none" stroke="#27272a" stroke-width="2"/>'
+                b'<rect x="10" y="10" width="44" height="44" rx="10" fill="#fafafa"/>'
+                b'<text x="32" y="40" text-anchor="middle" fill="#09090b" '
+                b'font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" '
+                b'font-size="24" font-weight="800" letter-spacing="-1">PQ</text>'
+                b'<circle cx="51" cy="13" r="5" fill="#10b981" stroke="#09090b" stroke-width="2"/>'
+                b"</svg>"
+            )
+            self._send_bytes(200, "image/svg+xml; charset=utf-8", favicon_svg, "public, max-age=86400")
+            return
+
         if path == "/healthz":
             self._send_json(
                 200,

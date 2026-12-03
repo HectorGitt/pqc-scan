@@ -193,6 +193,8 @@ libcrypto.X509_get0_notAfter.restype = ctypes.c_void_p
 
 
 class _TM(ctypes.Structure):
+    # Include glibc/BSD trailing fields (tm_gmtoff, tm_zone) + safety padding
+    # so ASN1_TIME_to_tm never overflows on Linux x86_64 (56-byte struct tm).
     _fields_ = [
         ("tm_sec", ctypes.c_int),
         ("tm_min", ctypes.c_int),
@@ -203,6 +205,9 @@ class _TM(ctypes.Structure):
         ("tm_wday", ctypes.c_int),
         ("tm_yday", ctypes.c_int),
         ("tm_isdst", ctypes.c_int),
+        ("tm_gmtoff", ctypes.c_long),
+        ("tm_zone", ctypes.c_char_p),
+        ("_pad", ctypes.c_byte * 32),
     ]
 
 

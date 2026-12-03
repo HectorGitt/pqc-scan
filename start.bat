@@ -1,0 +1,3 @@
+@echo off
+echo Starting PQC // SCAN on http://localhost:8080 ...
+"C:\Program Files (x86)\Google\Cloud SDK\google-cloud-sdk\platform\bundledpython\python.exe" "%~dp0server.py"

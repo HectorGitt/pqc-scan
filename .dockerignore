@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+data/
+*.sqlite3*
+.git/
+.env
+start.bat
+scan_cli.py
+README.md
